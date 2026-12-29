@@ -157,6 +157,21 @@ Trend before each crash, using 50-day clouds:
 - **Normal times:** 5 of the 26 years began with a trend as strong as the one before the 2000 crash. Only 2020 came just before one of these crashes.
 - **100-day clouds:** the 2000 trend disappears (−0.32) and the 2008 trend weakens (0.52).
 
+### Why studies disagree about 2000
+
+An independent replication by [Rozo (2026)](https://github.com/crozol/05-tda-finance) found **no** warning before 2000, with a trend of −0.32. My own first attempt failed too (−0.34). So I ran every combination of the steps that the original paper leaves open:
+
+| 50-day clouds, 2000 crash | Trend, across four frequency ranges |
+|---|---|
+| Slow drift kept | −0.74 to −0.23 |
+| Slow drift removed | +0.20 to +0.92 |
+
+"Slow drift" is the part of the signal that moves over the whole 500-day window: a straight line or a single long wave. Keep it, and the warning vanishes. Remove either one, and it comes back. The frequency range barely matters.
+
+The code I followed, from Guttal et al., removes both, which is why I match the paper (0.88 against 0.89). Keeping the drift, with the frequency range Rozo used, I get his −0.32 exactly. So the two studies don't contradict each other: they made different choices at one step. The 2008 trend is positive either way.
+
+This also shows how fragile the 2000 result is. A warning that depends on one unstated choice shouldn't be relied on.
+
 ### Flash crashes
 
 I also ran the method with minutes in place of days, on the 10 biggest 30-minute falls in Bitcoin during 2025. I fixed the events and the pass rule before looking at any results.
@@ -168,6 +183,13 @@ The median trend was 0.06 before a flash crash and 0.09 at normal times, so ther
 ## Is it a predictor or a symptom?
 
 The paper presents the signal as an early warning. My results suggest it is closer to a symptom of turbulence. It also can't tell a rise from a fall: flipping the sign of every return leaves all the distances unchanged, so a rally and a mirror-image crash give exactly the same signal.
+
+## Related work
+
+- [Rozo (2026)](https://github.com/crozol/05-tda-finance) also finds no evidence that topology adds an early warning beyond volatility and correlation, using different tests.
+- [Akingbade (2026)](https://arxiv.org/abs/2602.00383) argues that the signal does carry extra information, for Bitcoin and the S&P 500. That study builds its clouds from one series at a time and uses different random comparisons, so our results aren't directly comparable.
+
+I found both after finishing my main analysis.
 
 ## Going to higher dimensions
 
@@ -192,19 +214,20 @@ All returns are log returns, $\ln(P_t / P_{t-1})$. The price files aren't includ
 
 - These are case studies, not proof. Three market crashes and ten flash crashes are a small sample.
 - Australia is a counterexample to "a crash always comes with a warning". It doesn't show that the signal never helps.
-- Low-frequency power can be defined in other ways, and the 2000 result depends on the choice. With cycles of 50 days or longer, I couldn't reproduce it.
+- The 2000 result depends on how slow drift in the signal is handled (see "Why studies disagree about 2000").
 - I calculated the COVID trends above after an earlier version of the test, with a rule fixed in advance, had given no warning in either market.
 - The Australian data is short, so its comparison with ordinary periods is weak.
 
 ## Run it
 
 ```
-pip install numpy pandas scipy matplotlib ripser yfinance
+pip install -r requirements.txt
 python crash_topology.py     # downloads US prices for 2000 and 2008
 python covid.py              # downloads US and Australian prices to 2021
 python paper_match.py        # the replication
 python controls.py           # normal times and random histories
 python controls_chart.py     # the first chart
+python spectrum_choices.py   # why studies disagree about 2000
 python flash.py              # flash crashes
 python three_cases.py        # noise, normal markets and crashes
 python figures.py            # the other pictures
