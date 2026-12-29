@@ -1,0 +1,10 @@
+# Downloaded prices (the scripts fetch them again)
+prices*.csv
+prices*.csv.gz
+
+# Large files the scripts recreate
+*signals*.csv
+
+# Clutter
+__pycache__/
+.DS_Store
