@@ -100,7 +100,7 @@ The definition of low-frequency power comes from the [public code](https://githu
 
 ![The same random cloud, stretched by volatility and squashed by correlation](loop_size.png)
 
-- **Volatility** is how big the moves are. Doubling every move doubles every distance, so each loop is born and dies at twice the distance. The signal grows by $2^2 = 4$, although the shape is the same.
+- **Volatility** is how big the moves are. Doubling every move doubles every distance, so each loop is born and dies at twice the distance. The signal grows by $2^2 = 4$, although the shape is the same. Gidea and Katz point out this link with volatility themselves.
 - **Correlation** is how closely the indices move together *on the same day*. It isn't a trend: the market can go nowhere for months while all four indices rise and fall together. If they moved in perfect step, every day would lie on one straight line, and points on a line can't surround a hole. High correlation squashes the cloud and shrinks the signal.
 
 So a changing signal might only mean that the market has become more volatile, or that the indices have started moving differently.
