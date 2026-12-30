@@ -44,4 +44,4 @@ for e in stages:
     bars.axvline(e, color=INK, lw=0.8, ls=":")
 bars.set(ylim=(-0.7, 1.7), xlim=(-0.05, d2 * 1.4), yticks=[], xlabel="distance ε")
 bars.spines["left"].set_visible(False)
-fig.savefig("two_loops.png", dpi=130)
+fig.savefig("images/two_loops.png", dpi=130)

@@ -72,7 +72,7 @@ def main():
         ax.set(xlabel="Day", ylabel="Signal")
     axes[1, 0].set_ylim(-3.2, 2.3)
     axes[2, 0].set_ylim(-2, 15)
-    fig.savefig("spectrum_explained.png", dpi=150)
+    fig.savefig("images/spectrum_explained.png", dpi=150)
     return fig
 
 

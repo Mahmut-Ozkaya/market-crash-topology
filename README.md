@@ -8,7 +8,7 @@ The main idea is that by looking at the shape of the data, we can make statistic
 
 **What I found:** the trends before 2000 and 2008 are there, but if we make random data with about the same volatility and correlation, it often shows the same trends. So the signal seems to be picking up turbulence in the market, rather than a hidden shape that predicts crashes.
 
-![Trends before each crash, compared with normal years and random histories](controls.png)
+![Trends before each crash, compared with normal years and random histories](images/controls.png)
 
 *Pink is the real market, and each light grey dot is a random history with about the same volatility and correlation. If the warning really came from shape, then pink would be above nearly all of the grey dots.*
 
@@ -60,7 +60,7 @@ A cloud of points doesn't have any loops by itself, so we have to build a shape 
 
 There isn't one correct choice of $\varepsilon$, so we slide it from small to large and look at all of them.
 
-![A noisy ring as the distance grows: separate points, then a loop, then a filled shape](filtration.gif)
+![A noisy ring as the distance grows: separate points, then a loop, then a filled shape](images/filtration.gif)
 
 *At the start every point is on its own. As we slide ε up, the points join together and a loop is born. Eventually everything is close enough to be joined, so the triangles fill in the hole and the loop dies.*
 
@@ -68,13 +68,13 @@ Following each loop from when it is born to when it dies is called **persistent 
 
 Different loops can also appear at different distances. In this example, a small loop is born and gets filled in before the big loop appears:
 
-![A small loop is born and filled in, then a big loop is born and filled in](two_loops.png)
+![A small loop is born and filled in, then a big loop is born and filled in](images/two_loops.png)
 
 *Since the small gaps close first and the big gaps close later, how long a loop lasts tells us how big its hole is compared with the spacing between the points.*
 
 The same thing happens with real market data. These are the 50 days before Lehman Brothers collapsed:
 
-![Pieces and loops in a real 50-day window, compared with random twins](real_window.png)
+![Pieces and loops in a real 50-day window, compared with random twins](images/real_window.png)
 
 *We start with 50 separate days, which join into one piece. Loops appear in between, and then everything gets filled in. The grey band is random data, and since the real market mostly stays inside it, having some shape at the middle distances isn't enough to say that there is real structure.*
 
@@ -82,7 +82,7 @@ The same thing happens with real market data. These are the 50 days before Lehma
 
 If a loop is born at $b$ and dies at $d$, we draw it as a tent, which is a triangle on $[b, d]$ whose height is half of the loop's lifetime. We then draw all of the tents together and read off the layers, where $\lambda_1$ is the highest tent at each point, $\lambda_2$ is the second highest, and so on. These functions together are called the **persistence landscape**.
 
-![Two loops become two tents, then two layers with a total area of 5](landscape.png)
+![Two loops become two tents, then two layers with a total area of 5](images/landscape.png)
 
 To get one number from this we use the $L^1$ norm, which for these functions is just the area under them. So we add up the area under every layer:
 
@@ -98,7 +98,7 @@ In the picture, one loop lasts 4 and the other lasts 2, so the signal is $(4/2)^
 
 As we move the window forward one day at a time, we get one number for each day, and this is our daily signal. What we want to know is if this signal starts to fluctuate more before a crash. Following Gidea and Katz, we take the last 500 days of the signal and measure its **low-frequency power**. There are three ideas we need for this, and here they are on a made-up signal:
 
-![Spectral density, low frequencies and detrending, shown on a made-up signal](spectrum_explained.png)
+![Spectral density, low frequencies and detrending, shown on a made-up signal](images/spectrum_explained.png)
 
 - **Spectral density:** we can think of the signal as a sound made of different pitches, from slow waves to fast wiggles. The spectral density tells us how strong each one is.
 - **Low frequencies:** these are the slow waves. Here we keep the cycles that take about 8 days or longer, and we leave out the faster ones.
@@ -114,7 +114,7 @@ The exact definition of low-frequency power that I use comes from the [public co
 
 **Volatility and correlation also change the size of the loops.**
 
-![The same random cloud, stretched by volatility and squashed by correlation](loop_size.png)
+![The same random cloud, stretched by volatility and squashed by correlation](images/loop_size.png)
 
 - **Volatility** is how big the moves are. If we double every move, then every distance doubles, so each loop is born at twice the distance and dies at twice the distance. Each tent is then twice as wide and twice as tall, which makes the signal $2^2 = 4$ times bigger even though the shape is the same. Gidea and Katz also point out this link with volatility.
 - **Correlation** is how closely the indices move together *on the same day*. This is different from a trend, since the market can go nowhere for months while all four indices still rise and fall together. If they moved together perfectly, then every day would be on one straight line, and points on a line can't go around a hole. So when correlation is high, the cloud gets squashed and the signal gets smaller.
@@ -130,7 +130,7 @@ To check this I compared four kinds of 50-day windows:
 - **Normal market:** real windows that are far away from any crash.
 - **Crash market:** the 100 trading days from the start of each US crash.
 
-![Typical clouds and loop signals for noise, normal markets and crashes](three_cases.png)
+![Typical clouds and loop signals for noise, normal markets and crashes](images/three_cases.png)
 
 *The top row is a typical window of each kind, showing two of the four indices. The bottom row is every window, with a line at the median.*
 
@@ -169,7 +169,7 @@ These are the trends before each crash, using 50-day clouds:
 | COVID, 2020 (Australia) | – | −0.17 | 33% | 70% |
 
 - **2000 and 2008:** my trends are close to the published ones, but the random histories often do just as well.
-- **COVID:** the two markets don't agree. The US has a strong trend, which gets weaker (0.78) if we use 100-day clouds. Australia went through the same crash without a rising trend, so we can't rely on the signal as a warning.
+- **COVID:** the two markets don't agree. Australia went through the crash without a rising trend, so we can't rely on the signal as a warning. The US result is different, and it leans against my conclusion, since only 5% of the random histories had a trend as strong as the real one. So for this crash, volatility and correlation don't explain the trend as easily. I still don't think it is enough by itself, because if we test many crashes then about 1 in 20 will get this far by luck, and this trend gets weaker (0.78) if we use 100-day clouds, where 27% of the random histories are at least as strong.
 - **Normal times:** 5 of the 26 years started with a trend as strong as the one before the 2000 crash, and out of these only 2020 was just before one of the crashes in the table.
 - **100-day clouds:** if we use these instead, the 2000 trend disappears (−0.32) and the 2008 trend gets weaker (0.52).
 
@@ -184,7 +184,7 @@ These are the trends before each crash, using 50-day clouds:
 
 By "slow drift" I mean the part of the signal that moves across the whole 500-day window, which is either a straight line or one long wave. If we keep it, the warning disappears. If we remove either one, the warning comes back. Which range of frequencies we use makes very little difference.
 
-![The slow drift fades before the 2000 crash while the faster swings grow](slow_drift.png)
+![The slow drift fades before the 2000 crash while the faster swings grow](images/slow_drift.png)
 
 *Here we split the signal's fluctuation into its longest wave and everything faster. In the year before the 2000 crash the long wave was fading (trend −0.73) while the faster swings were growing (0.76), so what we see depends on whether we keep the long wave.*
 
@@ -196,7 +196,7 @@ This also shows how fragile the 2000 result is, since the answer changes with on
 
 If we only look at famous crashes that we picked ourselves, the method can look better than it is. So I also used a rule to pick them, which takes the biggest 30-day falls in each market. The falls have to be at least 15% and at least 250 trading days apart, with at most five for each market. I fixed the rule and what would count as a warning before running it, although I already knew the US results for 2008 and 2020.
 
-![Trends before the biggest falls in the US, China, Asia and Europe, compared with normal times](more_crashes.png)
+![Trends before the biggest falls in the US, China, Asia and Europe, compared with normal times](images/more_crashes.png)
 
 | Market | Falls | Median trend before a fall | Median trend at normal times | Random histories beaten, on average |
 |---|---|---|---|---|
@@ -215,7 +215,7 @@ These falls are also not independent of each other, since many of them are the s
 
 I also wanted to see if the method works on a much shorter time scale, so I ran it with minutes instead of days on the 10 biggest 30-minute falls in Bitcoin during 2025. I chose the events and what would count as a warning before looking at any of the results.
 
-![Trends before flash crashes, at normal times and in random histories](flash.png)
+![Trends before flash crashes, at normal times and in random histories](images/flash.png)
 
 *Each dot is the trend over the 250 minutes before one moment. The pink dots are flash crashes, the dark dots are the same time of day on ordinary days, and the light dots are random versions of the crash data. If the method gave a warning, the pink dots would be close together at the top, but they are spread out just like the others.*
 
@@ -248,6 +248,8 @@ The paper presents this signal as an early warning, but from my results I think 
 ## Conclusion
 
 I started this project to see if the shape of market data changes before a crash. From what I found, the signal does react to the market, but what it reacts to can mostly be explained by volatility and correlation, which we can already measure in much simpler ways. So I don't think this method, as it is used here, gives us a useful early warning.
+
+The one result that leans the other way is COVID in the US, where the real trend was stronger than nearly all of the random histories. It is only one crash though, and the other markets didn't show the same thing.
 
 I still think the result is useful, since it shows why we need to compare a signal with random data before we trust it. If I had only looked at 2000 and 2008, I would have thought that the method works. It also shows how one small choice in a calculation can change the answer completely.
 
@@ -305,6 +307,8 @@ Everything is written in Python.
 - The Australian data is short, so comparing it with ordinary periods doesn't tell us much. For China the rule only found two falls, so we can't say much there either.
 
 ## Run it
+
+The scripts are in the main folder and should be run from there. The pictures are saved in `images`, the tables of results in `results`, and the downloaded prices in `data`, which isn't on GitHub.
 
 ```
 pip install -r requirements.txt

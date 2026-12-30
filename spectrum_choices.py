@@ -41,7 +41,7 @@ def main():
                         row[crash] = tau[tau.index < date].iloc[-1]
                     rows.append(row)
     out = pd.DataFrame(rows)
-    out.to_csv("spectrum_choices.csv", index=False)
+    out.to_csv("results/spectrum_choices.csv", index=False)
     for crash in CRASHES:
         print(f"\n{crash}: Kendall's tau")
         print(out.pivot(index=["cloud", "line removed", "tapered"], columns="cycles", values=crash).round(2).to_string())

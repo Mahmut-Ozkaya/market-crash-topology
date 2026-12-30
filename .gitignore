@@ -1,6 +1,5 @@
 # Downloaded prices (the scripts fetch them again)
-prices*.csv
-prices*.csv.gz
+data/
 
 # Large files the scripts recreate
 *signals*.csv

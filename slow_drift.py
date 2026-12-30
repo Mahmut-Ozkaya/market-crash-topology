@@ -51,7 +51,7 @@ def main():
     axes[2].set_title("Fluctuation over the final year: the two parts go opposite ways", loc="left")
     for ax in axes:
         ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig("slow_drift.png", dpi=150)
+    fig.savefig("images/slow_drift.png", dpi=150)
 
 
 if __name__ == "__main__":

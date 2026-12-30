@@ -74,7 +74,7 @@ def main():
         with contextlib.redirect_stdout(io.StringIO()):
             prices = usable(load(market), market)
         returns = np.log(prices).diff().dropna()
-        table = pd.read_csv(f"more_crashes_{market}.csv", parse_dates=["date"])
+        table = pd.read_csv(f"results/more_crashes_{market}.csv", parse_dates=["date"])
         falls += [(market, d, t, returns.loc[:d].to_numpy())
                   for d, t in table[table.kind == "crash"][["date", "tau"]].itertuples(index=False)]
     rows, nulls = [], {}
@@ -95,7 +95,7 @@ def main():
                     rows.append({"market": market, "date": date.date(), "cloud": size, "statistic": pair[0],
                                  "trend": pair[1], "tau": t, "rank": (f < t).mean() + (f == t).mean() / 2})
             print(f"{size}-day clouds done", flush=True)
-            pd.DataFrame(rows).to_csv("how_sure_windows.csv", index=False)
+            pd.DataFrame(rows).to_csv("results/how_sure_windows.csv", index=False)
         blocks = [x[-(LONGEST + 49):] for *_, x in falls]
         planted = []
         for level in PLANTED:
@@ -105,7 +105,7 @@ def main():
                 planted.append({"level": level, "fall": i, "repeat": j % REPEATS, "tau": g[500, 250],
                                 "rank": (nulls[i] < g[500, 250]).mean()})
         planted = pd.DataFrame(planted)
-        planted.to_csv("how_sure_planted.csv", index=False)
+        planted.to_csv("results/how_sure_planted.csv", index=False)
     rows = pd.DataFrame(rows)
     print("\n1. Share of random histories beaten, averaged over", len(falls), "falls")
     print(rows.pivot_table(index="cloud", columns=["statistic", "trend"], values="rank").round(2).to_string())

@@ -6,7 +6,7 @@
      timing stay about the same, but any special shape is destroyed. If these
      histories give the same trend, the trend isn't about shape.
 
-Needs prices_US.csv and prices_ASX.csv from covid.py.  python controls.py
+Needs data/prices_US.csv and data/prices_ASX.csv from covid.py.  python controls.py
 """
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1")  # much faster for many tiny matrices
@@ -82,10 +82,10 @@ def main():
                 for year in range(t.index[0].year + 1, t.index[-1].year + 1):
                     before = t[t.index < f"{year}-01-01"]
                     yearly.append({"market": market, "cloud": size, "year": year, "tau": before.iloc[-1]})
-    pd.DataFrame(rows).to_csv("controls_crashes.csv", index=False)
-    pd.DataFrame(histories).to_csv("controls_random.csv", index=False)
+    pd.DataFrame(rows).to_csv("results/controls_crashes.csv", index=False)
+    pd.DataFrame(histories).to_csv("results/controls_random.csv", index=False)
     yearly = pd.DataFrame(yearly)
-    yearly.to_csv("controls_yearly.csv", index=False)
+    yearly.to_csv("results/controls_yearly.csv", index=False)
     print(yearly.pivot(index="year", columns=["market", "cloud"], values="tau").round(2).to_string())
 
 

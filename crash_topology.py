@@ -29,11 +29,14 @@ SLOW = 50          # "low frequency" = cycles of at least this many days (my cho
 STEP = 5           # run the chance test on every 5th window
 RANDOM_CLOUDS = 99
 
+for folder in ("data", "results", "images"):
+    Path(folder).mkdir(exist_ok=True)
+
 
 # ---------- data ----------
 
-def load_prices(path=Path("prices.csv")):
-    """Daily closes. Downloaded once, then read from prices.csv."""
+def load_prices(path=Path("data/prices.csv")):
+    """Daily closes. Downloaded once, then read from data/prices.csv."""
     if path.exists():
         return pd.read_csv(path, index_col=0, parse_dates=True)
     import yfinance as yf
@@ -225,7 +228,7 @@ def main():
 
     returns = np.log(prices).diff().dropna()
     signals = measure(returns)
-    signals.to_csv(f"signals_{tag}.csv")
+    signals.to_csv(f"results/signals_{tag}.csv")
 
     print("\nCorrelation of the topology signal with volatility (Spearman):")
     print(signals[["topology", "topology_rescaled"]]
@@ -235,8 +238,8 @@ def main():
     print("\nAverage rank among random twins (compare real with control):")
     print(rank_table(signals).round(2).to_string(index=False))
 
-    plot(prices, signals, f"crash_topology_{tag}.png", " (SIMULATED)" if synthetic else "")
-    print(f"\nSaved signals_{tag}.csv and crash_topology_{tag}.png")
+    plot(prices, signals, f"images/crash_topology_{tag}.png", " (SIMULATED)" if synthetic else "")
+    print(f"\nSaved results/signals_{tag}.csv and images/crash_topology_{tag}.png")
 
 
 if __name__ == "__main__":

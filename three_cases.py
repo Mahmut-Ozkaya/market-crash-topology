@@ -12,7 +12,7 @@ from crash_topology import chance_rank, l1_norm, random_twin, rescale
 SIZE = 50
 CRASHES = ["2000-03-10", "2008-09-15", "2020-02-19"]
 rng = np.random.default_rng(0)
-prices = pd.read_csv("prices_US.csv", index_col=0, parse_dates=True)
+prices = pd.read_csv("data/prices_US.csv", index_col=0, parse_dates=True)
 r = 100 * np.log(prices).diff().dropna()
 x = r.to_numpy()
 starts = [r.index.searchsorted(pd.Timestamp(d)) for d in CRASHES]
@@ -36,7 +36,7 @@ for name, group in [("Pure noise", noise), ("Matched noise", matched), ("Normal 
                      "correlation": np.corrcoef(w.T)[np.triu_indices(4, 1)].mean(),
                      "rank": chance_rank(w, rng)})
 t = pd.DataFrame(rows)
-t.to_csv("three_cases.csv", index=False)
+t.to_csv("results/three_cases.csv", index=False)
 order = ["Pure noise", "Matched noise", "Normal market", "Crash market"]
 print(t.groupby("case").median().loc[order].round(3).to_string())
 print(t.groupby("case")["rank"].mean().loc[order].round(3).to_string())
@@ -72,4 +72,4 @@ for j, (column, title) in enumerate([("signal", "Loop signal (log scale)"),
     ax.set_yscale("log")
     ax.set_xticks(range(4), [n.replace(" ", "\n") for n in order])
     ax.set_title(title, loc="left")
-fig.savefig("three_cases.png", dpi=140)
+fig.savefig("images/three_cases.png", dpi=140)

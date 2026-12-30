@@ -42,8 +42,8 @@ NEEDED = 860  # days before a crash: 100-day cloud + 500-day statistic + 250-day
 
 
 def load(market):
-    """Daily closes, downloaded once and kept in prices_<market>.csv."""
-    spec, path = MARKETS[market], Path(f"prices_{market}.csv")
+    """Daily closes, downloaded once and kept in data/prices_<market>.csv."""
+    spec, path = MARKETS[market], Path(f"data/prices_{market}.csv")
     if not path.exists():
         import yfinance as yf
         raw = yf.download(list(spec["tickers"]), start=spec["start"], end=END,
@@ -151,12 +151,12 @@ def main():
         signals = measure_all(prices)
         trends, twins = [], []
         for size, s in signals.items():
-            s.to_csv(f"covid_signals_{market}_{size}{tag}.csv")
+            s.to_csv(f"results/covid_signals_{market}_{size}{tag}.csv")
             trends += trend_grid(s, size, crashes)
             twins += twin_rows(s, size, crashes)
         trends, twins = pd.DataFrame(trends), pd.DataFrame(twins)
-        trends.to_csv(f"covid_trends_{market}{tag}.csv", index=False)
-        twins.to_csv(f"covid_twins_{market}{tag}.csv", index=False)
+        trends.to_csv(f"results/covid_trends_{market}{tag}.csv", index=False)
+        twins.to_csv(f"results/covid_twins_{market}{tag}.csv", index=False)
         print(f"\n{market}, every version of the trend test:")
         print(summarise(trends).round(2).to_string())
         print(f"\n{market}, twin test:")
@@ -165,8 +165,8 @@ def main():
         print(f"  => {verdict(trends, twins)}", flush=True)
         results[market] = (signals, crashes)
     if results:
-        plot(results, f"covid{tag}.png", " (SIMULATED)" if synthetic else "")
-        print(f"\nSaved covid{tag}.png and the tables")
+        plot(results, f"images/covid{tag}.png", " (SIMULATED)" if synthetic else "")
+        print(f"\nSaved images/covid{tag}.png and the tables")
 
 
 if __name__ == "__main__":

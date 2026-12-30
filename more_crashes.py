@@ -5,7 +5,7 @@
   python more_crashes.py --synthetic  self-test, no download
 
 Fixed on 30 Dec 2026, before any result here was seen:
-  Markets  US      S&P 500, Dow Jones, NASDAQ, Russell 2000 (prices_US.csv)
+  Markets  US      S&P 500, Dow Jones, NASDAQ, Russell 2000 (data/prices_US.csv)
            China   the first four companies in a fixed list with clean data
            Asia    Japan, Hong Kong, South Korea, Taiwan
            Europe  UK, Germany, France, Switzerland
@@ -54,8 +54,8 @@ NEEDED = CLOUD + ROLLING + LEAD
 
 
 def load(market):
-    """Daily closes, adjusted for splits and dividends, kept in prices_<market>.csv."""
-    spec, path = MARKETS[market], Path(f"prices_{market}.csv")
+    """Daily closes, adjusted for splits and dividends, kept in data/prices_<market>.csv."""
+    spec, path = MARKETS[market], Path(f"data/prices_{market}.csv")
     if not path.exists():
         import yfinance as yf
         print(f"{market}: downloading...", flush=True)
@@ -135,7 +135,7 @@ def run_market(market, raw, tag, pool):
                      "random median": np.median(fake), "rank": np.mean(fake < t)})
     rows += [{"market": market, "kind": "normal", "date": index[i].date(), "tau": tau.iloc[i]} for i in normal]
     table = pd.DataFrame(rows)
-    table.to_csv(f"more_crashes_{market}{tag}.csv", index=False)
+    table.to_csv(f"results/more_crashes_{market}{tag}.csv", index=False)
     print(table[table.kind == "crash"].drop(columns="kind").to_string(index=False, float_format="{:.2f}".format))
     print(f"  Median trend at {len(normal)} normal times: {table[table.kind == 'normal'].tau.median():.2f}")
     return table
@@ -211,8 +211,8 @@ def main():
     if new:
         verdict(pd.concat(new), " + ".join(m for m in tables if m != "US"))
     if tables:
-        plot(tables, f"more_crashes{tag}.png", " (SIMULATED)" if tag else "")
-        print(f"\nSaved more_crashes{tag}.png and the tables")
+        plot(tables, f"images/more_crashes{tag}.png", " (SIMULATED)" if tag else "")
+        print(f"\nSaved images/more_crashes{tag}.png and the tables")
 
 
 if __name__ == "__main__":

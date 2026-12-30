@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-real, fake, years = (pd.read_csv(f"controls_{n}.csv") for n in ("crashes", "random", "yearly"))
+real, fake, years = (pd.read_csv(f"results/controls_{n}.csv") for n in ("crashes", "random", "yearly"))
 rng = np.random.default_rng(0)
 fig, ax = plt.subplots(figsize=(11, 5.4), constrained_layout=True)
 y = years[(years.market == "US") & (years.cloud == 50)].tau
@@ -26,4 +26,4 @@ ax.set(ylim=(-1.08, 1.08), ylabel="Trend (Kendall's tau)")
 ax.set_title("The 2000 and 2008 trends replicate, but random histories show them too", loc="left")
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncols=3, frameon=False)
 ax.spines[["top", "right"]].set_visible(False)
-fig.savefig("controls.png", dpi=150)
+fig.savefig("images/controls.png", dpi=150)

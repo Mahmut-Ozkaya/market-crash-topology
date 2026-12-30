@@ -116,7 +116,7 @@ def main():
     results = measure_all(load_prices())
     trend_rows, twins = [], []
     for size, signals in results.items():
-        signals.to_csv(f"robustness_signals_{size}.csv")
+        signals.to_csv(f"results/robustness_signals_{size}.csv")
         trend_rows += trend_grid(signals, size)
         twins += twin_rows(signals, size)
         rho = signals[["rescaled L1", "volatility", "correlation"]].corr("spearman")
@@ -126,8 +126,8 @@ def main():
             print(f"  Mean correlation between indices, {LEAD} days before {crash}: "
                   f"{c[c.index < date].iloc[-LEAD:].mean():.2f} (all days {c.mean():.2f})")
     grid, twins = pd.DataFrame(trend_rows), pd.DataFrame(twins)
-    grid.to_csv("robustness_trends.csv", index=False)
-    twins.to_csv("robustness_twins.csv", index=False)
+    grid.to_csv("results/robustness_trends.csv", index=False)
+    twins.to_csv("results/robustness_twins.csv", index=False)
 
     print("\nTrend tests, summed over every version:")
     print(summarise(grid).round(2).to_string())

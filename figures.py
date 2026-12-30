@@ -1,4 +1,4 @@
-"""Pictures for the README.  python figures.py   (needs prices_US.csv)"""
+"""Pictures for the README.  python figures.py   (needs data/prices_US.csv)"""
 from itertools import combinations
 
 import matplotlib.pyplot as plt
@@ -62,14 +62,14 @@ def filtration_gif():
         right.spines["left"].set_visible(False)
         right.set_title("Each bar is one loop, from birth to death", loc="left")
 
-    FuncAnimation(fig, frame, frames=steps).save("filtration.gif", PillowWriter(fps=9), dpi=80)
+    FuncAnimation(fig, frame, frames=steps).save("images/filtration.gif", PillowWriter(fps=9), dpi=80)
     plt.close(fig)
     print(f"gif: {len(loops)} loop(s), main one born {born:.2f}, dies {dies:.2f}")
 
 
 def real_window():
     """Pieces and loops in the last 50 days before Lehman, against random twins."""
-    prices = pd.read_csv("prices_US.csv", index_col=0, parse_dates=True)
+    prices = pd.read_csv("data/prices_US.csv", index_col=0, parse_dates=True)
     r = np.log(prices).diff().dropna()
     w = 100 * r[r.index < "2008-09-15"].iloc[-50:].to_numpy()  # in per cent
     rng, grid = np.random.default_rng(0), np.linspace(0, 3, 400)
@@ -85,7 +85,7 @@ def real_window():
         ax.set(xlabel="distance ε (percentage points)", ylim=(0, None), xlim=(0, 3))
     axes[1].set_yticks(range(6)), axes[1].set_ylim(0, 5.6)
     axes[1].legend(frameon=False, loc="upper right")
-    fig.savefig("real_window.png", dpi=150)
+    fig.savefig("images/real_window.png", dpi=150)
     inside = np.mean([(l >= a) & (l <= b) for l, a, b in zip(loops, *np.percentile([x[1] for x in twins], [5, 95], axis=0))])
     print("real window peak loops", loops.max(), "one piece at", grid[pieces == 1][0].round(2),
           "last loop gone at", grid[np.nonzero(loops)[0].max() + 1].round(2), "inside band", inside.round(2))
@@ -112,7 +112,7 @@ def landscape_figure():
         ax.set(xlim=(-0.3, 4.3), xlabel="ε")
     for ax in axes[1:]:
         ax.set_ylim(0, 2.6)
-    fig.savefig("landscape.png", dpi=150)
+    fig.savefig("images/landscape.png", dpi=150)
 
 
 def loop_size_figure():
@@ -129,7 +129,7 @@ def loop_size_figure():
         ax.set_title(f"{name}: signal {l1_norm(p) / base:.2f}×", loc="left", pad=10)
         ax.spines[:].set_visible(False)
         print(name, "loops", len(ripser(p, maxdim=1)["dgms"][1]), "ratio", round(l1_norm(p) / base, 3))
-    fig.savefig("loop_size.png", dpi=150)
+    fig.savefig("images/loop_size.png", dpi=150)
 
 
 def four_points():

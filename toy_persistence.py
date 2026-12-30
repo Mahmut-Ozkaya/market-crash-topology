@@ -102,8 +102,8 @@ def main():
         row[2].set(title="Persistence landscape", xlabel="filtration value",
                    xlim=(0, top), ylim=(0, peak))
         row[2].legend()
-    fig.savefig("toy_persistence.png", dpi=150)
-    print("\nSaved toy_persistence.png")
+    fig.savefig("images/toy_persistence.png", dpi=150)
+    print("\nSaved images/toy_persistence.png")
 
 
 if __name__ == "__main__":

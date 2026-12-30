@@ -74,7 +74,7 @@ def main():
                                      "ordinary_as_high": (ordinary >= tau.iloc[i - 1]).mean(),
                                      "tau_min_10d": near.min(), "tau_max_10d": near.max()})
     out = pd.DataFrame(rows)
-    out.to_csv("paper_match.csv", index=False)
+    out.to_csv("results/paper_match.csv", index=False)
     out["show"] = out.tau.map("{:.2f}".format) + " (" + (100 * out.ordinary_as_high).map("{:.0f}%)".format)
     for crash in CRASHES:
         print(f"\n{crash}: tau (share of ordinary periods as high)")

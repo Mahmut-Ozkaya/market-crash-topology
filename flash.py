@@ -42,7 +42,7 @@ CLOUD, FALL, EVENTS, NORMAL, HISTORIES = 50, 30, 10, 10, 40
 NEEDED = CLOUD + ROLLING + LEAD
 
 
-def load(path=Path("prices_minutes.csv.gz")):
+def load(path=Path("data/prices_minutes.csv.gz")):
     """One-minute closes. Only the closes are kept, so the file stays small."""
     if path.exists():
         return pd.read_csv(path, index_col=0, parse_dates=True)
@@ -148,8 +148,8 @@ def main():
                           "random median": np.median(random_tau, axis=1),
                           "rank": (random_tau < np.array(event_tau)[:, None]).mean(axis=1),
                           "normal as high": [(normal_tau >= t).mean() for t in event_tau]})
-    table.to_csv(f"flash_events{tag}.csv", index=False)
-    pd.DataFrame({"time": normal, "tau": normal_tau}).to_csv(f"flash_normal{tag}.csv", index=False)
+    table.to_csv(f"results/flash_events{tag}.csv", index=False)
+    pd.DataFrame({"time": normal, "tau": normal_tau}).to_csv(f"results/flash_normal{tag}.csv", index=False)
     print(table.to_string(index=False, float_format="{:.3f}".format))
     p = mannwhitneyu(event_tau, normal_tau, alternative="greater").pvalue
     rank = table["rank"].mean()
@@ -169,8 +169,8 @@ def main():
     ax.set(ylabel="Trend before the event (Kendall's tau)", ylim=(-1.05, 1.05),
            title="Flash crashes" + (" (SIMULATED)" if fake else "") + ". Line = median")
     ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig(f"flash{tag}.png", dpi=150)
-    print(f"Saved flash{tag}.png")
+    fig.savefig(f"images/flash{tag}.png", dpi=150)
+    print(f"Saved images/flash{tag}.png")
 
 
 if __name__ == "__main__":
