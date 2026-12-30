@@ -221,9 +221,37 @@ I also wanted to see if the method works on a much shorter time scale, so I ran 
 
 The median trend was 0.06 before a flash crash and 0.09 at normal times, so there was no warning here.
 
+## How sure can we be?
+
+If we don't find a warning, it could be because there isn't one, or because our test isn't able to see it. So I checked three ways this could go wrong.
+
+**Is it the window length?** I tried clouds of 30, 50 and 100 days, a statistic over 250 or 500 days, and a trend over 125 or 250 days. This gives 12 versions, and I ran all of them on the 17 falls above. The table shows how many of the random histories the real market beats on average, where 50% is what we would expect by chance:
+
+| Cloud | 250-day statistic, 125-day trend | 250-day statistic, 250-day trend | 500-day statistic, 125-day trend | 500-day statistic, 250-day trend |
+|---|---|---|---|---|
+| 30 days | 54% | 46% | 41% | 44% |
+| 50 days | 51% | 48% | 46% | 42% |
+| 100 days | 55% | 51% | 62% | 56% |
+
+None of them reach the 65% that I set as the pass mark beforehand, so changing the window doesn't bring the warning back.
+
+**Would the test notice a real change in shape?** To check this I hid a ring in the random histories, which grows over the last 250 days. If all of the days end up on the ring, the test beats 70% of the ordinary random histories on average. If only half of them do, this drops to 59%. So the test can pick up a strong change in shape more often than not (5 out of 8 tries), but it could easily miss a weaker one (2 out of 8).
+
+**Do we have enough data?** The 17 falls beat 44% of the random histories on average, and with a sample this small the true value could be anywhere from about 31% to 58%. This makes a strong effect unlikely, but it doesn't rule out a small one. If the true value was 60%, we would need about 52 independent crashes to have a good chance of seeing it. The 17 falls only come from 10 different years, so waiting for enough crashes would take more than a century.
+
+So I can't say that I proved the signal doesn't work. What I can say is that I found no evidence that it does, and that if shape does add something, the effect is probably small.
+
 ## Is it a predictor or a symptom?
 
 The paper presents this signal as an early warning, but from my results I think it is closer to a symptom of a turbulent market. Another reason to think this is that the signal can't tell the difference between the market going up and going down. If we flip the sign of every return, all of the distances stay the same, so a crash and a rally that mirrors it would give exactly the same signal.
+
+## Conclusion
+
+I started this project to see if the shape of market data changes before a crash. From what I found, the signal does react to the market, but what it reacts to can mostly be explained by volatility and correlation, which we can already measure in much simpler ways. So I don't think this method, as it is used here, gives us a useful early warning.
+
+I still think the result is useful, since it shows why we need to compare a signal with random data before we trust it. If I had only looked at 2000 and 2008, I would have thought that the method works. It also shows how one small choice in a calculation can change the answer completely.
+
+This doesn't mean that topology isn't useful for data. It may work better where we have a reason to expect real loops, such as data that repeats in cycles, while there isn't a clear reason for daily returns to go around in one.
 
 ## Related work
 
@@ -288,6 +316,7 @@ python controls_chart.py      # the first chart
 python spectrum_choices.py    # why studies disagree about 2000
 python slow_drift.py          # what slow drift is
 python more_crashes.py        # crashes picked by a rule, in four markets
+python how_sure.py            # window lengths and planted loops, about 20 minutes
 python flash.py               # flash crashes
 python three_cases.py         # noise, normal markets and crashes
 python spectrum_explained.py  # spectral density, low frequencies, detrending
